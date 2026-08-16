@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aʙʜɪꜱʜᴇᴋ么SELLER • ULTRA VIP STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00ff88;
+      --primary-glow: rgba(0, 255, 136, 0.4);
+      --accent: #00e1ff;
+      --bg: #030805;
+      --card-bg: rgba(7, 18, 12, 0.75);
+      --border: rgba(0, 255, 136, 0.2);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+    body { background: var(--bg); color: #fff; min-height: 100vh; overflow-x: hidden; position: relative; }
+    
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: rgba(3, 8, 5, 0.85);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 10px var(--primary-glow);
+    }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      background: rgba(0, 255, 136, 0.08);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 12px var(--primary-glow); }
+
+    /* Announcement Banner */
+    .ticker {
+      background: rgba(0, 225, 255, 0.08);
+      border-bottom: 1px solid rgba(0, 225, 255, 0.2);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 30px 16px 20px; }
+    .pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary);
+      animation: blink 1.2s infinite ease-in-out;
+    }
+    @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #00ff88, #00e1ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: #8ba295; font-size: 0.95rem; max-width: 440px; margin: 0 auto 20px; }
+
+    /* Live Trust Stats */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 18px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-num { font-family: 'Orbitron', sans-serif; font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+    .stat-lbl { font-size: 0.75rem; color: #7d9688; text-transform: uppercase; }
+
+    /* Controls: Search, Tabs & Coupon */
+    .controls { max-width: 960px; margin: 0 auto 24px; padding: 0 16px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .search-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 12px var(--primary-glow); }
+    
+    .filter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #aaa;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: rgba(0, 255, 136, 0.15); border-color: var(--primary); color: var(--primary); }
+
+    /* Product Grid */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; width: 100%; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+    /* Product Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 255, 136, 0.15); }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); opacity: 0.6; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .card-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 800; color: #fff; }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; background: rgba(0, 255, 136, 0.1); color: var(--primary); border: 1px solid rgba(0, 255, 136, 0.3); }
+
+    .plan-select {
+      width: 100%;
+      background: #020704;
+      color: #00ff88;
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      margin: 12px 0 14px;
+      cursor: pointer;
+    }
+    .buy-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #00ff88 0%, #00b874 100%);
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .buy-btn:hover { box-shadow: 0 0 18px var(--primary); filter: brightness(1.1); }
+
+    /* Modal / QR Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-content {
+      background: #06110b;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.25);
+      border-radius: 18px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      position: relative;
+    }
+    .close-btn { position: absolute; top: 12px; right: 14px; color: #7d9688; font-size: 1.5rem; cursor: pointer; }
+    
+    .coupon-box {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .coupon-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .coupon-btn {
+      background: rgba(0, 255, 136, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-amount-badge {
+      display: inline-block;
+      background: rgba(0, 255, 136, 0.1);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 12px; }
+    .qr-box img { width: 160px; height: 160px; display: block; }
+    .order-id-badge {
+      font-family: monospace;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .tg-btn {
+      display: block;
+      width: 100%;
+      background: #0088cc;
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(0, 136, 204, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <nav class="navbar">
+    <div class="logo">Aʙʜɪꜱʜᴇᴋ<span>么SELLER</span></div>
+    <div class="nav-links">
+      <a href="https://t.me/AbhishekELITE001" target="_blank" class="nav-btn">💬 Support</a>
+      <a href="https://t.me/+PXal1FWMpBQ4ZDJl" target="_blank" class="nav-btn">📁 Updates</a>
+    </div>
+  </nav>
+
+  <div class="ticker">🔥 FLASH OFFER: Use coupon <b>VIP20</b> for 20% off | 👑 Reseller Plans Now Live!</div>
+
+  <section class="hero">
+    <div class="pulse-badge"><span class="pulse-dot"></span> Instant Automatic Key Delivery</div>
+    <h1>Ultra VIP <span>Game Panels</span></h1>
+    <p>Undetected • Anti-Ban Protected • Reseller Panels & Keys Available</p>
+    
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num">1,850+</div><div class="stat-lbl">Active Users</div></div>
+      <div class="stat-item"><div class="stat-num">99.9%</div><div class="stat-lbl">Safety Rate</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-lbl">Live Support</div></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input type="text" class="search-box" id="searchInput" placeholder="⚡ Search panel or reseller (e.g. Reseller, Silent, iOS, Root, PC)..." onkeyup="filterProducts()">
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="setCategory('all', this)">ALL PANELS</button>
+      <button class="tab-btn" onclick="setCategory('RESELLER', this)">👑 RESELLER (₹500)</button>
+      <button class="tab-btn" onclick="setCategory('PC', this)">🖥️ PC PANELS</button>
+      <button class="tab-btn" onclick="setCategory('IOS', this)">🍎 IOS SIGNER</button>
+      <button class="tab-btn" onclick="setCategory('ROOT', this)">⚡ ROOT MODS</button>
+      <button class="tab-btn" onclick="setCategory('NON ROOT', this)">🛡️ NON ROOT</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Checkout Popup -->
+  <div class="modal" id="payModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle" style="font-family: 'Orbitron', sans-serif; font-size: 1.05rem; color: #fff;">CHECKOUT</h3>
+      <p id="modalPlan" style="font-size: 0.85rem; color: #7d9688; margin-top: 4px;"></p>
+      
+      <div class="coupon-box">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Promo code (e.g. VIP20)">
+        <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+      </div>
+
+      <div id="modalAmountBadge" class="pay-amount-badge">₹0</div>
+      
+      <div>
+        <div class="order-id-badge" id="orderIdTag" onclick="copyOrderId()">📋 Click to Copy Order ID</div>
+      </div>
+
+      <div class="qr-box">
+        <img id="qrImage" src="" alt="UPI QR">
+      </div>
+      
+      <p style="font-size: 0.8rem; color: #a4b0be; margin-bottom: 12px;">
+        Scan with PhonePe, Paytm, or GPay.<br>Send screenshot to get instant key delivery.
+      </p>
+
+      <a id="telegramLink" href="#" target="_blank" class="tg-btn">↗ Submit Screenshot</a>
+    </div>
+  </div>
+
+  <script>
+    // Particle Canvas Animation
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for(let i=0; i<40; i++) {
+      particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2+1,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(0, 255, 136, 0.3)';
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if(p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Base Products List with Reseller Plan (₹500) Included
+    const rawProducts = {
+      "apkmod": { name: "SILENT CHEATS PC", cat: "PC", plans: [{ l: "1 Day — ₹90", p: 90 }, { l: "3 Days — ₹180", p: 180 }, { l: "7 Days — ₹350", p: 350 }, { l: "14 Days — ₹300", p: 300 }, { l: "28 Days — ₹600", p: 600 }] },
+      "bala": { name: "BALA MOD ROOT + NON ROOT", cat: "ROOT NON ROOT", plans: [{ l: "1 Hour — ₹10", p: 10 }, { l: "3 Hours — ₹28", p: 28 }, { l: "6 Hours — ₹59", p: 59 }, { l: "12 Hours — ₹99", p: 99 }, { l: "1 Day — ₹180", p: 180 }, { l: "2 Days — ₹280", p: 280 }, { l: "3 Days — ₹340", p: 340 }, { l: "7 Days — ₹530", p: 530 }] },
+      "brmods": { name: "BR MODS ROOT", cat: "ROOT", plans: [{ l: "1 Day — ₹60", p: 60 }, { l: "7 Days — ₹110", p: 110 }, { l: "15 Days — ₹250", p: 250 }] },
+      "drip_apk": { name: "DRIP CLIENT APK NON ROOT", cat: "NON ROOT", plans: [{ l: "1 Day — ₹30", p: 30 }, { l: "3 Days — ₹60", p: 60 }, { l: "7 Days — ₹110", p: 110 }, { l: "15 Days — ₹230", p: 230 }, { l: "30 Days — ₹300", p: 300 }] },
+      "drip_root": { name: "DRIP CLIENT ROOT", cat: "ROOT", plans: [{ l: "1 Day — ₹30", p: 30 }, { l: "7 Days — ₹80", p: 80 }, { l: "30 Days — ₹300", p: 300 }] },
+      "drip_proxy": { name: "DRIP PROXY FF", cat: "NON ROOT", plans: [{ l: "1 Day — ₹30", p: 30 }, { l: "3 Days — ₹60", p: 60 }, { l: "7 Days — ₹110", p: 110 }, { l: "30 Days — ₹330", p: 330 }] },
+      "esign": { name: "E SIGN CERTIFICATE", cat: "IOS", plans: [{ l: "365 Days — ₹501", p: 501 }] },
+      "flourite": { name: "FLOURITE FF IOS", cat: "IOS", plans: [{ l: "1 Day — ₹395", p: 395 }, { l: "7 Days — ₹1220", p: 1220 }, { l: "30 Days — ₹2300", p: 2300 }] },
+      "gbox": { name: "GBOX IOS SIGNER", cat: "IOS", plans: [{ l: "365 Days — ₹700", p: 700 }] },
+      "haxxc": { name: "HAXXC-KER PRO ROOT", cat: "ROOT", plans: [{ l: "10 Days — ₹349", p: 349 }] },
+      "hg_nonroot": { name: "HG CHEATS NON ROOT", cat: "NON ROOT", plans: [{ l: "1 Day — ₹35", p: 35 }, { l: "7 Days — ₹120", p: 120 }, { l: "10 Days — ₹150", p: 150 }, { l: "30 Days — ₹260", p: 260 }] },
+      "hg_root": { name: "HG CHEATS ROOT", cat: "ROOT", plans: [{ l: "1 Day — ₹40", p: 40 }, { l: "7 Days — ₹140", p: 140 }, { l: "30 Days — ₹300", p: 300 }] },
+      "miguel": { name: "MIGUEL IOS PRO", cat: "IOS", plans: [{ l: "1 Day — ₹200", p: 200 }, { l: "7 Days — ₹430", p: 430 }, { l: "30 Days — ₹980", p: 980 }] },
+      "pato_brutal": { name: "PATO TEAM (BRUTAL / ORANGE)", cat: "ROOT", plans: [{ l: "3 Days — ₹210", p: 210 }, { l: "7 Days — ₹330", p: 330 }] },
+      "pato_safe": { name: "PATO TEAM (NON-ROOT)", cat: "NON ROOT", plans: [{ l: "3 Days — ₹130", p: 130 }, { l: "7 Days — ₹240", p: 240 }, { l: "15 Days — ₹380", p: 380 }, { l: "30 Days — ₹620", p: 620 }] },
+      "pc_aimkill": { name: "PC AIMKILL PANEL", cat: "PC", plans: [{ l: "1 Day — ₹120", p: 120 }, { l: "3 Days — ₹180", p: 180 }, { l: "7 Days — ₹350", p: 350 }, { l: "15 Days — ₹600", p: 600 }, { l: "30 Days — ₹900", p: 900 }] },
+      "pc_internal": { name: "PC INTERNAL PANEL", cat: "PC", plans: [{ l: "1 Day — ₹90", p: 90 }, { l: "3 Days — ₹180", p: 180 }, { l: "7 Days — ₹350", p: 350 }, { l: "15 Days — ₹600", p: 600 }, { l: "30 Days — ₹850", p: 850 }] },
+      "prime_hook": { name: "PRIME HOOK APK MOD", cat: "NON ROOT", plans: [{ l: "1 Day — ₹40", p: 40 }, { l: "3 Days — ₹60", p: 60 }, { l: "7 Days — ₹110", p: 110 }, { l: "10 Days — ₹220", p: 220 }, { l: "15 Days — ₹260", p: 260 }, { l: "30 Days — ₹340", p: 340 }] },
+      "silent_safe": { name: "SILENT CHEATS (NON ROOT)", cat: "NON ROOT", plans: [{ l: "1 Day — ₹35", p: 35 }, { l: "3 Days — ₹80", p: 80 }, { l: "7 Days — ₹120", p: 120 }, { l: "14 Days — ₹230", p: 230 }, { l: "28 Days — ₹450", p: 450 }] },
+      "silent_brutal": { name: "SILENT CHEATS (BRUTAL)", cat: "ROOT NON ROOT", plans: [{ l: "1 Day — ₹35", p: 35 }, { l: "3 Days — ₹80", p: 80 }, { l: "7 Days — ₹120", p: 120 }, { l: "14 Days — ₹230", p: 230 }, { l: "28 Days — ₹450", p: 450 }] }
+    };
+
+    // Auto-append Reseller Plan to every product
+    const PRODUCTS = {};
+    for (const k in rawProducts) {
+      PRODUCTS[k] = {
+        name: rawProducts[k].name,
+        cat: rawProducts[k].cat + " RESELLER",
+        plans: [
+          ...rawProducts[k].plans,
+          { l: "👑 RESELLER ACCESS — ₹500", p: 500 }
+        ]
+      };
+    }
+
+    const UPI_ID = "9355482013@ybl";
+    const TG_ADMIN = "AbhishekELITE001";
+    let activeCat = "all";
+    let currentBasePrice = 0;
+    let currentProdName = "";
+    let currentPlanLabel = "";
+    let currentOrderId = "";
+    let appliedDiscount = 0;
+
+    function renderStore() {
+      const grid = document.getElementById("productGrid");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      grid.innerHTML = "";
+
+      for (const key in PRODUCTS) {
+        const prod = PRODUCTS[key];
+        const matchCat = activeCat === "all" || prod.cat.includes(activeCat);
+        const matchSearch = prod.name.toLowerCase().includes(search) || (activeCat === "RESELLER" && "reseller".includes(search));
+
+        if (matchCat && matchSearch) {
+          const card = document.createElement("div");
+          card.className = "card";
+          let options = prod.plans.map(p => `<option value="${p.p}|${p.l}">${p.l}</option>`).join("");
+
+          card.innerHTML = `
+            <div>
+              <div class="card-header">
+                <div class="card-title">${prod.name}</div>
+                <span class="badge">${prod.cat.split(' ')[0]}</span>
+              </div>
+              <select class="plan-select" id="select_${key}">${options}</select>
+            </div>
+            <button class="buy-btn" onclick="openCheckout('${key}')">Instant Buy</button>
+          `;
+          grid.appendChild(card);
+        }
+      }
+    }
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderStore();
+    }
+
+    function filterProducts() { renderStore(); }
+
+    function openCheckout(key) {
+      const prod = PRODUCTS[key];
+      const select = document.getElementById(`select_${key}`);
+      const [price, label] = select.value.split("|");
+
+      currentBasePrice = parseInt(price);
+      currentProdName = prod.name;
+      currentPlanLabel = label;
+      currentOrderId = "ORD" + Math.floor(10000 + Math.random() * 90000);
+      appliedDiscount = 0;
+      document.getElementById("couponInput").value = "";
+
+      updateCheckoutUI();
+      document.getElementById("payModal").style.display = "flex";
+    }
+
+    function updateCheckoutUI() {
+      const finalPrice = Math.round(currentBasePrice - (currentBasePrice * appliedDiscount / 100));
+      document.getElementById("modalTitle").innerText = currentProdName;
+      document.getElementById("modalPlan").innerText = `${currentPlanLabel}`;
+      document.getElementById("orderIdTag").innerText = `📋 ID: #${currentOrderId} (Click to Copy)`;
+      document.getElementById("modalAmountBadge").innerText = `Pay: ₹${finalPrice}`;
+
+      const upiUrl = `upi://pay?pa=${UPI_ID}&pn=AbhishekSeller&am=${finalPrice}&cu=INR`;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById("qrImage").src = qrApi;
+
+      const tgMsg = encodeURIComponent(`Hi Admin, I completed payment of ₹${finalPrice} for ${currentProdName} (${currentPlanLabel}). Order ID: #${currentOrderId}. Please send key.`);
+      document.getElementById("telegramLink").href = `https://t.me/${TG_ADMIN}?text=${tgMsg}`;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      if (code === "VIP20") {
+        appliedDiscount = 20;
+        alert("🎉 VIP20 Applied! 20% Flat Discount.");
+      } else if (code === "DISCOUNT10") {
+        appliedDiscount = 10;
+        alert("🎉 DISCOUNT10 Applied! 10% Flat Discount.");
+      } else {
+        alert("❌ Invalid Promo Code!");
+        appliedDiscount = 0;
+      }
+      updateCheckoutUI();
+    }
+
+    function copyOrderId() {
+      navigator.clipboard.writeText(currentOrderId);
+      alert("✅ Order ID copied: #" + currentOrderId);
+    }
+
+    function closeModal() { document.getElementById("payModal").style.display = "none"; }
+
+    renderStore();
+  </script>
+</body>
+</html>
